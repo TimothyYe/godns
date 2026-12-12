@@ -171,9 +171,9 @@ func (d *AliDNS) genRequestURL(params map[string]string) string {
 	path := strings.Join(pArr, "&")
 
 	s := "GET&%2F&" + url.QueryEscape(path)
-	s = strings.Replace(s, "%3A", "%253A", -1)
-	s = strings.Replace(s, "%40", "%2540", -1)
-	s = strings.Replace(s, "%2A", "%252A", -1)
+	s = strings.ReplaceAll(s, "%3A", "%253A")
+	s = strings.ReplaceAll(s, "%40", "%2540")
+	s = strings.ReplaceAll(s, "%2A", "%252A")
 	mac := hmac.New(sha1.New, []byte(d.AccessKeySecret+"&"))
 
 	if _, err := mac.Write([]byte(s)); err != nil {
