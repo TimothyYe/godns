@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Bun
@@ -26,7 +26,7 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Run GoReleaser
-        uses: goreleaser/goreleaser-action@v6
+        uses: goreleaser/goreleaser-action@v7
         with:
           version: latest
           args: release --clean
@@ -37,7 +37,7 @@ jobs:
           cd web
           zip -rq "../godns-web-${{ github.ref_name }}.zip" out
       - name: Upload web frontend asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: godns-web-${{ github.ref_name }}.zip
           overwrite_files: true
