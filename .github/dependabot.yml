@@ -14,6 +14,7 @@ updates:
 
   # Base images in the Dockerfile (golang, bun).
   # When the golang image is bumped, bump the toolchain line in go.mod to match.
+  # When the oven/bun image is bumped, bump bun-version in go.yml and release.yml to match.
   - package-ecosystem: docker
     directory: /
     schedule:
