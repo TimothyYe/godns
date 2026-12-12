@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # Go modules: one grouped PR per week for minor/patch bumps.
+  # Security updates are still opened individually and immediately.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      go-dependencies:
+        update-types:
+          - minor
+          - patch
+
+  # Base images in the Dockerfile (golang, bun).
+  # When the golang image is bumped, bump the toolchain line in go.mod to match.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"

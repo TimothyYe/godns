@@ -9,8 +9,9 @@ COPY web/ .
 RUN bun run build
 
 # Stage 2: Build the Go backend
-FROM golang:1.26.4-alpine AS go-builder
-RUN apk add --no-cache ca-certificates tzdata
+FROM golang:1.27.5-alpine AS go-builder
+# --upgrade so the CA bundle is the newest one Alpine ships, not whatever the base image was built with.
+RUN apk add --no-cache --upgrade ca-certificates tzdata
 ARG VERSION
 ARG TARGETOS
 ARG TARGETARCH
@@ -31,11 +32,12 @@ RUN CGO_ENABLED=0 \
     -o godns \
     ./cmd/godns
 
-# Final stage: Minimal runtime image
-FROM --platform=$TARGETOS/$TARGETARCH gcr.io/distroless/static-debian12:nonroot
+# Final stage: only the static binary, the CA bundle and zoneinfo
+FROM scratch
 COPY --from=go-builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=go-builder /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=go-builder /app/godns /godns
-USER nonroot:nonroot
+# Same UID/GID as distroless's "nonroot" user, so existing config file permissions keep working.
+USER 65532:65532
 WORKDIR /
 ENTRYPOINT ["/godns"]

@@ -64,7 +64,7 @@ func (provider *DNSProvider) getDomainID(name string) (int, error) {
 		return 0, err
 	}
 	if len(res) == 0 {
-		return 0, fmt.Errorf("No domains found for name %s", name)
+		return 0, fmt.Errorf("no domains found for name %s", name)
 	}
 	return res[0].ID, nil
 }
