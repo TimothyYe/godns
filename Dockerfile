@@ -1,5 +1,5 @@
 # Stage 1: Build the Next.js frontend
-FROM oven/bun:1.3.11-alpine AS web-builder
+FROM oven/bun:1.4.5-alpine AS web-builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY web/package.json web/bun.lock ./web/
