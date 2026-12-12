@@ -32,11 +32,12 @@ RUN CGO_ENABLED=0 \
     -o godns \
     ./cmd/godns
 
-# Final stage: Minimal runtime image
-FROM --platform=$TARGETOS/$TARGETARCH gcr.io/distroless/static-debian12:nonroot
+# Final stage: only the static binary, the CA bundle and zoneinfo
+FROM scratch
 COPY --from=go-builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=go-builder /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=go-builder /app/godns /godns
-USER nonroot:nonroot
+# Same UID/GID as distroless's "nonroot" user, so existing config file permissions keep working.
+USER 65532:65532
 WORKDIR /
 ENTRYPOINT ["/godns"]
