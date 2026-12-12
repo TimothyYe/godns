@@ -9,8 +9,9 @@ COPY web/ .
 RUN bun run build
 
 # Stage 2: Build the Go backend
-FROM golang:1.26.4-alpine AS go-builder
-RUN apk add --no-cache ca-certificates tzdata
+FROM golang:1.27.5-alpine AS go-builder
+# --upgrade so the CA bundle is the newest one Alpine ships, not whatever the base image was built with.
+RUN apk add --no-cache --upgrade ca-certificates tzdata
 ARG VERSION
 ARG TARGETOS
 ARG TARGETARCH
