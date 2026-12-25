@@ -18,7 +18,7 @@ require (
 require (
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/gofiber/fiber/v2 v2.52.16
-	github.com/transip/gotransip/v6 v6.30.0
+	github.com/transip/gotransip/v6 v6.31.0
 )
 
 require (
