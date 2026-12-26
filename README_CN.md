@@ -1087,6 +1087,26 @@ GoDNS 可以在 IP 更改时发送通知。
 `message_template` 自定义消息模板（可选）。如果为空，默认为 `IP address of {{ .Domain }} updated to {{ .CurrentIP }}`。  
 更多信息请参阅 [ntfy 官方文档](https://docs.ntfy.sh/publish/)
 
+#### WxPusher
+
+按[个人推送教程](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=godns&utm_medium=integration&utm_campaign=godns-spt&utm_content=guide-spt#get)为自己的收件端获取一个个人推送令牌（SPT）。将这一个令牌单独存入 GoDNS 可读的文件，把下方配置合并到现有配置中。
+
+```json
+{
+  "notify": {
+    "wxpusher": {
+      "enabled": true,
+      "spt_file": "/run/secrets/wxpusher_spt"
+    }
+  }
+}
+```
+
+启用后重启 GoDNS。下一次更新 DNS 记录时，在收件端查看是否收到 `GoDNS updated DNS records.`。IP 没有变化时不会触发通知。
+
+- `spt_file` 在发送时读取，优先于直接填写的 `spt`。请妥善保管令牌，不要提交到代码仓库。
+- `message_template` 可选。默认仅发送固定提示。如需将更新摘要（含服务商）或当前 IP 发送给 WxPusher，可在模板中使用 `{{ .Domain }}` 或 `{{ .CurrentIP }}`。
+
 ### Webhook
 
 Webhook 是 GoDNS 提供的另一个功能，用于在 IP 更改时向其他应用程序发送通知。GoDNS 通过 HTTP `GET` 或 `POST` 请求向目标 URL 发送通知。

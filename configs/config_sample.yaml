@@ -63,6 +63,11 @@ notify:
     params: '{ "isArchive": 1, "action": "none" }'
     user: ""
     password: ""
+  wxpusher:
+    enabled: false
+    spt: ""
+    spt_file: ""
+    message_template: ""
   ntfy:
     enabled: false
     topic: ""

@@ -104,6 +104,20 @@ type NtfyNotify struct {
 	MsgTemplate string `json:"message_template" yaml:"message_template"`
 }
 
+// WxPusherNotify configures personal DNS update notifications.
+type WxPusherNotify struct {
+	Enabled     bool   `json:"enabled" yaml:"enabled"`
+	SPT         string `json:"spt" yaml:"spt"`
+	SPTFile     string `json:"spt_file" yaml:"spt_file"`
+	MsgTemplate string `json:"message_template" yaml:"message_template"`
+}
+
+// PersonalToken reads the secret at send time so SaveSettings never
+// serializes a token loaded from a file.
+func (w WxPusherNotify) PersonalToken() (string, error) {
+	return readSecretFromFile(w.SPTFile, w.SPT)
+}
+
 // ProviderConfig holds provider-specific configuration.
 type ProviderConfig struct {
 	// Common fields across providers
@@ -128,6 +142,7 @@ type Notify struct {
 	Pushover PushoverNotify `json:"pushover" yaml:"pushover"`
 	Bark     BarkNotify     `json:"bark" yaml:"bark"`
 	Ntfy     NtfyNotify     `json:"ntfy" yaml:"ntfy"`
+	WxPusher WxPusherNotify `json:"wxpusher" yaml:"wxpusher"`
 }
 
 // Webhook struct.
