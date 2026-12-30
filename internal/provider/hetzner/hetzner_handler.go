@@ -132,10 +132,10 @@ func (provider *DNSProvider) getZoneID(zoneName string) (string, error) {
 		return "", err
 	}
 	if len(response.Zones) == 0 {
-		return "", err
+		return "", fmt.Errorf("zone %s not found", zoneName)
 	}
 	if len(response.Zones) > 1 {
-		return "", err
+		return "", fmt.Errorf("zone %s is ambiguous, got %d matches", zoneName, len(response.Zones))
 	}
 	return response.Zones[0].ID, nil
 }
