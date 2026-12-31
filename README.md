@@ -1089,6 +1089,26 @@ To receive an [ntfy](https://ntfy.sh/) notification each time the IP changes, up
 `message_template` Custom message template (optional). If empty, defaults to `IP address of {{ .Domain }} updated to {{ .CurrentIP }}`.  
 For more information, please refer to the [ntfy documentation](https://docs.ntfy.sh/publish/)
 
+#### WxPusher
+
+Generate a [personal push token (SPT)](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=godns&utm_medium=integration&utm_campaign=godns-spt&utm_content=guide-spt#get) for your receiving device. Put only that token in a file readable by GoDNS and merge the following into your configuration.
+
+```json
+{
+  "notify": {
+    "wxpusher": {
+      "enabled": true,
+      "spt_file": "/run/secrets/wxpusher_spt"
+    }
+  }
+}
+```
+
+Restart GoDNS after enabling the channel. On the next DNS update, look for `GoDNS updated DNS records.` on your device. An unchanged IP does not trigger a notification.
+
+- `spt_file` is read at send time and takes precedence over an inline `spt`. Keep the token private and out of version control.
+- `message_template` is optional. The default message omits network details. Only use `{{ .Domain }}` (the update summary, including the provider) or `{{ .CurrentIP }}` if you want to send those values to WxPusher.
+
 ### Webhook
 
 Webhook is another feature that GoDNS provides to deliver notifications to other applications while the IP is changed. GoDNS delivers a notification to the target URL via an HTTP `GET` or `POST` request.

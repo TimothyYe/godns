@@ -16,6 +16,7 @@ const (
 	Pushover = "pushover"
 	Bark     = "bark"
 	Ntfy     = "ntfy"
+	WxPusher = "wxpusher"
 )
 
 var (
@@ -74,6 +75,10 @@ func initNotifications(conf *settings.Settings) map[string]INotification {
 
 	if conf.Notify.Ntfy.Enabled {
 		notificationMap[Ntfy] = NewNtfyNotification(conf)
+	}
+
+	if conf.Notify.WxPusher.Enabled {
+		notificationMap[WxPusher] = NewWxPusherNotification(conf)
 	}
 
 	return notificationMap
